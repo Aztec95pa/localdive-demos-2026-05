@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LocalDive Demo HP v6 | 和菓子・陶芸・納豆・酒造・旅館・茶舗 18 件</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17201b;
+        --muted: #5d6a62;
+        --line: #d9dfd7;
+        --paper: #fbfbf7;
+        --soft: #eef4ec;
+        --accent: #2f6f4e;
+        --gold: #b5792a;
+        --blue: #2f5f8f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      header {
+        padding: 40px 20px 28px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
+      }
+
+      .wrap {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 5vw, 52px);
+        line-height: 1.12;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 880px;
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .notice {
+        margin-top: 20px;
+        padding: 12px 14px;
+        border: 1px solid #ead7b8;
+        background: #fff8ec;
+        border-radius: 8px;
+        color: #715018;
+        font-size: 14px;
+      }
+
+      main {
+        padding: 26px 20px 48px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+
+      .filter {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font: inherit;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        display: block;
+        min-height: 190px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+        transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: #9fb4a4;
+        box-shadow: 0 10px 24px rgba(33, 45, 36, .08);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .card h2 {
+        margin: 14px 0 6px;
+        font-size: 20px;
+        line-height: 1.25;
+        letter-spacing: 0;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .demo {
+        margin-top: 34px;
+        padding-top: 26px;
+        border-top: 1px solid var(--line);
+      }
+
+      .demo h2 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 4vw, 38px);
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .demo p {
+        max-width: 820px;
+        margin: 0 0 16px;
+        color: var(--muted);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+        gap: 20px;
+        align-items: stretch;
+        margin-top: 14px;
+      }
+
+      .visual {
+        min-height: 300px;
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(47, 111, 78, .12), rgba(181, 121, 42, .22)),
+          url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80") center/cover;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        background: #fff;
+      }
+
+      .panel ul {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+
+      .panel li {
+        margin: 6px 0;
+      }
+
+      .cta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .button.secondary {
+        background: #fff;
+        color: var(--accent);
+      }
+
+      footer {
+        padding: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="eyebrow">LocalDive Demo HP v6</p>
+        <h1>和菓子・陶芸・納豆・酒造・旅館・茶舗 18 件</h1>
+        <p class="lead">業界別キラー機能を持つ営業デモ一覧です。陶芸は予約導線、酒造は銘柄診断、旅館は多言語FAQ、茶舗はお茶診断と淹れ方、納豆は食べ比べと定期購入を想定しています。</p>
+        <div class="notice">復旧版: 旧GitHub Pagesリポジトリが存在しないため、公開URLを再開するための静的デモ一覧として再構築しています。</div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="toolbar" aria-label="industry filters">
+          <button class="filter" data-filter="all">全て</button>
+          <button class="filter" data-filter="陶芸体験">陶芸</button>
+          <button class="filter" data-filter="納豆製造">納豆</button>
+          <button class="filter" data-filter="酒造">酒造</button>
+          <button class="filter" data-filter="旅館">旅館</button>
+          <button class="filter" data-filter="茶舗">茶舗</button>
+          <button class="filter" data-filter="和菓子">和菓子</button>
+          <button class="filter" data-filter="観光農園">観光農園</button>
+        </div>
+
+        <section class="grid" id="cards"></section>
+
+        <section class="demo" id="preview" aria-live="polite">
+          <span class="tag" id="previewTag">陶芸体験 / Trust a</span>
+          <h2 id="previewTitle">陶芸体験向け 信頼訴求デモ</h2>
+          <p id="previewCopy">初めての来店でも安心して予約できるように、体験内容、所要時間、作品完成までの流れ、家族利用の導線を一画面で確認できる構成です。</p>
+          <div class="hero">
+            <div class="visual" id="previewVisual" role="img" aria-label="demo visual"></div>
+            <div class="panel">
+              <strong>想定セクション</strong>
+              <ul id="previewBullets">
+                <li>予約前の不安を減らす体験フロー</li>
+                <li>家族・初心者向けFAQ</li>
+                <li>LINE/電話/予約フォームへのCTA</li>
+              </ul>
+              <div class="cta">
+                <a class="button" href="#preview">デモを見る</a>
+                <a class="button secondary" href="mailto:info@localdive.tech">差し替え相談</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">All photography is for demonstration. Multilingual switch, age-gate, wizard, FAQ, and booking sections vary per industry concept.</div>
+    </footer>
+
+    <script>
+      const demos = [
+        ["陶芸体験", "Pottery Experience", "信頼 a", "Trust a", "予約前の不安を減らす体験フロー", "作品完成までの流れ", "初心者FAQ"],
+        ["陶芸体験", "Pottery Experience", "家族 b", "Family b", "親子体験の導線", "年齢別の過ごし方", "週末予約CTA"],
+        ["陶芸体験", "Pottery Experience", "体験 b", "Experience b", "手びねり・絵付け比較", "当日の流れ", "作品ギャラリー"],
+        ["納豆製造", "Natto Brewing", "信頼 c", "Trust c", "製造工程の見える化", "品質へのこだわり", "定期購入CTA"],
+        ["納豆製造", "Natto Brewing", "家族 b", "Family b", "家族向け食べ比べ", "朝食提案", "ギフト導線"],
+        ["納豆製造", "Natto Brewing", "D2C b", "D2C b", "食べ比べ診断", "定期便", "レビュー訴求"],
+        ["酒造", "Sake Brewery", "信頼 c", "Trust c", "蔵の歴史", "銘柄紹介", "年齢確認導線"],
+        ["酒造", "Sake Brewery", "家族 b", "Family b", "見学予約", "贈答提案", "蔵元FAQ"],
+        ["酒造", "Sake Brewery", "D2C c", "D2C c", "銘柄診断", "EC導線", "季節商品"],
+        ["旅館", "Ryokan", "信頼 b", "Trust b", "客室と食事の安心感", "アクセス案内", "多言語FAQ"],
+        ["旅館", "Ryokan", "家族 b", "Family b", "家族利用の過ごし方", "周辺観光", "予約CTA"],
+        ["旅館", "Ryokan", "体験 c", "Experience c", "滞在体験", "温泉・食事", "問い合わせ導線"],
+        ["茶舗", "Tea House", "信頼 b", "Trust b", "茶葉の選び方", "産地ストーリー", "購入CTA"],
+        ["茶舗", "Tea House", "家族 b", "Family b", "家族で楽しむお茶", "淹れ方ガイド", "ギフト導線"],
+        ["茶舗", "Tea House", "D2C b", "D2C b", "お茶診断", "定期便", "EC導線"],
+        ["和菓子", "Wagashi", "信頼 a", "Trust a", "素材と職人性", "季節商品", "来店CTA"],
+        ["和菓子", "Wagashi", "家族 a", "Family a", "家族行事の提案", "詰め合わせ", "予約導線"],
+        ["和菓子", "Wagashi", "ギフト/EC a", "Gift/EC a", "用途別ギフト", "EC導線", "熨斗FAQ"],
+        ["観光農園", "Agritourism", "汎用 warm", "Generic warm", "収穫体験", "季節カレンダー", "予約CTA"]
+      ];
+
+      const images = {
+        "陶芸体験": "https://images.unsplash.com/photo-1493106819501-66d381c466f1?auto=format&fit=crop&w=1400&q=80",
+        "納豆製造": "https://images.unsplash.com/photo-1611270629569-8b357cb88da9?auto=format&fit=crop&w=1400&q=80",
+        "酒造": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1400&q=80",
+        "旅館": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
+        "茶舗": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1400&q=80",
+        "和菓子": "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?auto=format&fit=crop&w=1400&q=80",
+        "観光農園": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80"
+      };
+
+      const cards = document.querySelector("#cards");
+      const previewTag = document.querySelector("#previewTag");
+      const previewTitle = document.querySelector("#previewTitle");
+      const previewCopy = document.querySelector("#previewCopy");
+      const previewBullets = document.querySelector("#previewBullets");
+      const previewVisual = document.querySelector("#previewVisual");
+
+      function renderCards(filter = "all") {
+        cards.innerHTML = "";
+        demos
+          .filter((demo) => filter === "all" || demo[0] === filter)
+          .forEach((demo) => {
+            const card = document.createElement("a");
+            card.className = "card";
+            card.href = "#preview";
+            card.innerHTML = `
+              <span class="tag">${demo[0]} / ${demo[2]}</span>
+              <h2>${demo[0]}<br>${demo[1]}</h2>
+              <p>${demo[2]} ${demo[3]}</p>
+            `;
+            card.addEventListener("click", () => selectDemo(demo));
+            cards.appendChild(card);
+          });
+      }
+
+      function selectDemo(demo) {
+        previewTag.textContent = `${demo[0]} / ${demo[3]}`;
+        previewTitle.textContent = `${demo[0]}向け ${demo[2]} デモ`;
+        previewCopy.textContent = `${demo[0]}の商談先に合わせて、写真、コピー、CTA、FAQを差し替えられる営業用ホームページデモです。`;
+        previewBullets.innerHTML = demo.slice(4).map((item) => `<li>${item}</li>`).join("");
+        previewVisual.style.backgroundImage = `linear-gradient(135deg, rgba(47, 111, 78, .12), rgba(181, 121, 42, .22)), url("${images[demo[0]]}")`;
+      }
+
+      document.querySelectorAll(".filter").forEach((button) => {
+        button.addEventListener("click", () => renderCards(button.dataset.filter));
+      });
+
+      renderCards();
+      selectDemo(demos[0]);
+    </script>
+  </body>
+</html>
